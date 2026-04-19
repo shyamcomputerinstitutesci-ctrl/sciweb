@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shyam Computer Institute</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#f5ecd7;
+}
+
+/* HEADER */
+.topbar{
+display:flex;
+justify-content:space-between;
+padding:10px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+.logo{height:50px;}
+
+/* HERO SLIDER */
+.hero-slider{
+height:250px;
+background-size:cover;
+background-position:center;
+transition:1s;
+}
+
+/* NAV */
+nav{
+background:#0d47a1;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+}
+nav button{
+color:white;
+background:none;
+border:none;
+padding:12px;
+cursor:pointer;
+}
+nav button:hover{background:#1976d2;}
+
+/* SECTION */
+.section{
+display:none;
+padding:25px;
+text-align:center;
+}
+.active{display:block;}
+
+/* BANNER FULL FIT */
+.banner{
+margin-top:20px;
+height:300px;
+background:url('poster.jpg') center no-repeat;
+background-size:contain;
+background-color:#000;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* COURSES */
+.course-text{
+font-size:20px;
+font-weight:bold;
+line-height:1.8;
+}
+
+/* FEES */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:10px;
+}
+.card{
+padding:15px;
+border-radius:10px;
+color:white;
+font-weight:bold;
+}
+.adca{background:#1565c0;}
+.cca{background:#d81b60;}
+.dca{background:#6a1b9a;}
+.hdit{background:#2e7d32;}
+
+/* GALLERY */
+.gallery img{
+width:60%;
+border-radius:10px;
+}
+
+/* FORM */
+form input,form button{
+width:90%;
+padding:10px;
+margin:5px;
+}
+form button{
+background:#25d366;
+color:white;
+font-weight:bold;
+}
+</style>
+
+<script>
+// SLIDER (ONLY 3 IMAGES)
+let sliderImages = [
+"img1.jpg",
+"img2.jpg",
+"img3.jpg"
+];
+
+let i = 0;
+
+function startSlider(){
+document.getElementById("slider").style.backgroundImage =
+"url('" + sliderImages[i] + "')";
+i++;
+if(i>=sliderImages.length){i=0;}
+setTimeout(startSlider,3000);
+}
+
+// SECTION SWITCH
+function showSection(id){
+let s=document.querySelectorAll('.section');
+s.forEach(e=>e.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+// WHATSAPP FORM
+function sendWhatsApp(){
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+
+let msg="New Admission:%0AName: "+name+"%0APhone: "+phone;
+
+window.open("https://wa.me/918287775293?text="+msg);
+}
+
+window.onload = startSlider;
+</script>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="topbar">
+<img src="logo.png" class="logo">
+<h3>📞 8287775293</h3>
+</div>
+
+<!-- HERO SLIDER -->
+<div class="hero-slider" id="slider"></div>
+
+<!-- NAV -->
+<nav>
+<button onclick="showSection('home')">Home</button>
+<button onclick="showSection('about')">About</button>
+<button onclick="showSection('courses')">Courses</button>
+<button onclick="showSection('gallery')">Gallery</button>
+<button onclick="showSection('fees')">Fees</button>
+<button onclick="showSection('register')">Register</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+
+<h2>Welcome ❤️</h2>
+<p><b>Shyam Computer Institute</b></p>
+
+<div class="banner"></div>
+
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+<h2>Why Choose Us 🚀</h2>
+
+<p style="font-size:18px;font-weight:bold;line-height:2;">
+✔ Fun & Interactive Teaching 🎯<br>
+✔ Regular Parent Updates 👨‍👩‍👧<br>
+✔ Affordable Fees 💰<br>
+✔ Small Batch 👨‍🏫<br>
+✔ Weekly Tests 📚<br>
+✔ Separate Computer 💻<br>
+✔ CCTV Security 🔒
+</p>
+
+</div>
+
+<!-- COURSES -->
+<div id="courses" class="section">
+<h2>Courses 📚</h2>
+
+<div class="course-text">
+ADCA - Advanced Diploma in Computer Applications<br><br>
+DCA - Diploma in Computer Applications<br><br>
+CCA - Certificate in Computer Applications<br><br>
+HDIT - Higher Diploma in IT
+</div>
+
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="section">
+<h2>Gallery 📸</h2>
+
+<div class="gallery">
+<img src="gallery1.jpg">
+</div>
+
+</div>
+
+<!-- FEES -->
+<div id="fees" class="section">
+<h2>Fees 💰</h2>
+
+<div class="cards">
+<div class="card adca">ADCA ₹800</div>
+<div class="card cca">CCA ₹400</div>
+<div class="card dca">DCA ₹600</div>
+<div class="card hdit">HDIT ₹700</div>
+</div>
+
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="section">
+<h2>Register 📲</h2>
+
+<form onsubmit="sendWhatsApp(); return false;">
+<input type="text" id="name" placeholder="Name" required>
+<input type="text" id="phone" placeholder="Phone" required>
+<button type="submit">Submit</button>
+</form>
+
+</div>
+
+</body>
+</html>
